@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Đặt Lịch Khám - MediCare</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  
+  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick/slick-theme.css">
+  <link rel="stylesheet" href="plugins/fancybox/jquery.fancybox.min.css">
+  <link rel="stylesheet" href="plugins/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="plugins/animation/animate.min.css">
+  <link rel="stylesheet" href="plugins/jquery-ui/jquery-ui.css">
+  <link rel="stylesheet" href="plugins/timePicker/timePicker.css">
+  
+  <!-- CSS Gốc của Template -->
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="icon" href="images/favicon.png" type="image/x-icon">
+
+  <style>
+    /* Styling cho Wizard 3 bước tích hợp gọn vào Template gốc */
+    .booking-steps { display: flex; justify-content: center; margin-bottom: 30px; }
+    .booking-step { flex: 1; text-align: center; position: relative; color: #ccc; }
+    .booking-step::after { content: ''; position: absolute; height: 3px; background: #eee; top: 18px; left: 50%; width: 100%; z-index: -1; }
+    .booking-step:last-child::after { display: none; }
+    .booking-step .step-number { width: 40px; height: 40px; background: #eee; color: #999; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold; font-size: 18px; }
+    .booking-step.active { color: #48bdc5; }
+    .booking-step.active .step-number { background: #48bdc5; color: #fff; }
+    .booking-step.completed .step-number { background: #48bdc5; color: #fff; }
+    .booking-step.completed::after { background: #48bdc5; }
+    
+    .time-slots { display: flex; flex-wrap: wrap; gap: 10px; }
+    .time-slot { padding: 8px 15px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; text-align: center; }
+    .time-slot:hover { border-color: #48bdc5; color: #48bdc5; }
+    .time-slot.selected { background: #48bdc5; color: #fff; border-color: #48bdc5; }
+    .time-slot.disabled { background: #f8f9fa; color: #ccc; border-color: #eee; cursor: not-allowed; }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header Top -->
+    <div class="header-top">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div class="top-left text-center text-md-left">
+              <h6>Giờ làm việc: Thứ 2 đến Chủ nhật - 8AM đến 8PM</h6>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="top-right text-center text-md-right">
+              <ul class="social-links">
+                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Upper -->
+    <section class="header-uper">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-xl-4 col-lg-3">
+            <div class="logo">
+              <a href="index.html"><img loading="lazy" class="img-fluid" src="images/logo.png" alt="logo"></a>
+            </div>
+          </div>
+          <div class="col-xl-8 col-lg-9">
+            <div class="right-side">
+              <ul class="contact-info pl-0 mb-4 mb-md-0">
+                <li class="item text-left">
+                  <div class="icon-box"><i class="far fa-envelope"></i></div>
+                  <strong>Email</strong><br><a href="mailto:info@medic.com"><span>info@medic.com</span></a>
+                </li>
+                <li class="item text-left">
+                  <div class="icon-box"><i class="fas fa-phone"></i></div>
+                  <strong>Hotline</strong><br><span>+ (88017) - 123 - 4567</span>
+                </li>
+              </ul>
+              <div class="link-btn text-center text-lg-right">
+                <a href="booking.html" class="btn-style-one">Đặt Lịch Ngay</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarLinks" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarLinks">
+          <ul class="navbar-nav">
+            <!-- Dynamic navbar rendered by app.js -->
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Title -->
+    <section class="page-title text-center" style="background-image:url(images/background/3.jpg);">
+        <div class="container">
+            <div class="title-text">
+                <h1>Đặt Lịch Khám</h1>
+                <ul class="title-menu clearfix">
+                    <li><a href="index.html">Trang chủ &nbsp;/</a></li>
+                    <li>Đặt Lịch</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="section style-three pb-0 mb-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 offset-lg-2">
+            <div class="contact-area style-two pl-0 pr-0">
+              <div class="section-title">
+                <h3>Đăng Ký <span>Lịch Khám</span></h3>
+              </div>
+              
+              <!-- Booking Steps Indicator -->
+              <div class="booking-steps">
+                <div class="booking-step active" id="step-indicator-1">
+                  <div class="step-number">1</div>
+                  <div class="step-label d-none d-md-block">Thông tin hẹn</div>
+                </div>
+                <div class="booking-step" id="step-indicator-2">
+                  <div class="step-number">2</div>
+                  <div class="step-label d-none d-md-block">Thông tin bệnh nhân</div>
+                </div>
+                <div class="booking-step" id="step-indicator-3">
+                  <div class="step-number"><i class="fas fa-check"></i></div>
+                  <div class="step-label d-none d-md-block">Hoàn tất</div>
+                </div>
+              </div>
+
+              <form name="contact_form" class="default-form contact-form" id="bookingForm" onsubmit="event.preventDefault(); nextStep(2);">
+                
+                <!-- STEP 1: Appointment Details -->
+                <div id="step-1">
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <div class="form-group mb-0">
+                        <select id="bookSpecialty" class="form-control" required onchange="filterDoctorsBySpecialty()">
+                          <option value="">-- Chọn chuyên khoa --</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                      <div class="form-group mb-0">
+                        <select id="bookDoctor" class="form-control" required>
+                          <option value="">-- Chọn bác sĩ --</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-12 mb-3 mt-2">
+                      <div class="form-group mb-0">
+                        <input type="text" id="datepicker" class="form-control" placeholder="Chọn ngày khám" required autocomplete="off">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group mt-3">
+                    <label class="mb-2 font-weight-bold">Giờ khám <span class="text-danger">*</span></label>
+                    <div class="time-slots" id="timeSlotsContainer">
+                      <!-- Rendered by JS -->
+                    </div>
+                    <input type="hidden" id="selectedTime" required>
+                    <div class="text-danger mt-1" style="display:none;" id="timeError">Vui lòng chọn giờ khám</div>
+                  </div>
+                  
+                  <div class="mt-4 text-center">
+                    <button type="button" class="btn-style-one" onclick="validateStep1()">
+                      Tiếp tục <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP 2: Patient Info -->
+                <div id="step-2" style="display:none;">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <input type="text" id="patientName" class="form-control" placeholder="Họ và Tên (*)" required>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <input type="tel" id="patientPhone" class="form-control" placeholder="Số điện thoại (*)" required>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        <input type="email" id="patientEmail" class="form-control" placeholder="Email">
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        <textarea id="patientSymptoms" class="form-control" placeholder="Triệu chứng / Lý do khám (*)" required></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="mt-3 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary px-4 py-2" onclick="prevStep(1)" style="border-radius:30px;">
+                      Quay lại
+                    </button>
+                    <button type="button" class="btn-style-one" onclick="submitBooking()" id="btnSubmitBooking">
+                      Xác nhận đặt lịch
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP 3: Success -->
+                <div id="step-3" style="display:none;" class="text-center py-4">
+                  <div style="font-size: 60px; color: #48bdc5; margin-bottom: 20px;">
+                    <i class="fas fa-check-circle"></i>
+                  </div>
+                  <h3 class="mb-3" style="color: #48bdc5;">Đặt Lịch Thành Công!</h3>
+                  <p class="text-muted mb-4">Mã số lịch hẹn của bạn là <strong>#0124</strong>.<br>Hệ thống đã gửi thông tin chi tiết qua email.</p>
+                  
+                  <div class="bg-light p-4 rounded text-left mb-4 mx-auto" style="max-width: 400px; font-size: 15px; border:1px solid #ddd;">
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="text-muted">Bác sĩ:</span>
+                      <strong id="confirmDoctor">BS. Nguyễn Văn An</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="text-muted">Ngày giờ:</span>
+                      <strong><span id="confirmTime">09:00</span> - <span id="confirmDate">15/03/2026</span></strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span class="text-muted">Bệnh nhân:</span>
+                      <strong id="confirmPatient">Nguyễn Thị Lan</strong>
+                    </div>
+                  </div>
+
+                  <a href="my-appointments.html" class="btn-style-one">Xem lịch khám</a>
+                </div>
+
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-main mt-5">
+      <div class="footer-bottom">
+        <div class="container clearfix">
+          <div class="copyright-text">
+            <p>&copy; 2026. Designed with Medic Theme.</p>
+          </div>
+          <ul class="footer-bottom-link">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- scroll-to-top -->
+    <div id="back-to-top" class="back-to-top">
+      <i class="fa fa-angle-up"></i>
+    </div>
+  </div>
+
+  <!-- jquery -->
+  <script src="plugins/jquery.min.js"></script>
+  <!-- bootstrap -->
+  <script src="plugins/bootstrap/bootstrap.min.js"></script>
+  <!-- Slick Slider -->
+  <script src="plugins/slick/slick.min.js"></script>
+  <script src="plugins/slick/slick-animation.min.js"></script>
+  <!-- FancyBox -->
+  <script src="plugins/fancybox/jquery.fancybox.min.js"></script>
+  
+  <!-- jquery-ui -->
+  <script src="plugins/jquery-ui/jquery-ui.js"></script>
+  
+  <!-- script js -->
+  <script src="js/script.js"></script>
+  <!-- custom demo app js -->
+  <script src="js/app.js?v=2"></script>
+
+  <script>
+    $(document).ready(function() {
+      if ($('#datepicker').length) {
+        $('#datepicker').datepicker({ 
+          minDate: 0, 
+          dateFormat: 'dd/mm/yy',
+          onSelect: function() { updateTimeSlots(); }
+        });
+      }
+      $('#bookDoctor').on('change', function() { updateTimeSlots(); });
+      AppUtils.onReady(function() {
+        var currentUser = window.AppData.currentUser;
+        if (!currentUser || currentUser.role !== 'PATIENT') {
+          alert("Bạn cần đăng nhập bằng tài khoản Bệnh nhân để đặt lịch khám!");
+          window.location.href = "login.html";
+          return;
+        }
+        loadFormData();
+      });
+    });
+
+    function updateTimeSlots() {
+      var docId = $('#bookDoctor').val();
+      var date = $('#datepicker').val();
+      
+      if (!docId || !date) {
+        $('#selectedTime').val('');
+        $('.time-slot').removeClass('selected disabled');
+        return;
+      }
+      
+      AppUtils.getBookedTimes(docId, date).then(function(bookedTimes) {
+        $('.time-slot').each(function() {
+          var time = $(this).text().trim();
+          if (bookedTimes.includes(time)) {
+            $(this).addClass('disabled').removeClass('selected');
+            if ($('#selectedTime').val() === time) {
+              $('#selectedTime').val('');
+            }
+          } else {
+            $(this).removeClass('disabled');
+          }
+        });
+      }).catch(function(err) {
+        console.error("Error fetching booked times", err);
+      });
+    }
+
+    function loadFormData() {
+      var $spec = $('#bookSpecialty');
+      $spec.html('<option value="">-- Chọn chuyên khoa --</option>');
+      AppData.specialties.forEach(function(s) {
+        $spec.append('<option value="' + s.id + '">' + s.name + '</option>');
+      });
+
+      var $doc = $('#bookDoctor');
+      $doc.html('<option value="">-- Chọn bác sĩ --</option>');
+      AppData.doctors.forEach(function(d) {
+        $doc.append('<option value="' + d.id + '" data-spec="' + d.specialtyId + '">' + d.name + ' (' + d.specialty + ')</option>');
+      });
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var docId = urlParams.get('doctor');
+      if (docId) {
+        $('#bookDoctor').val(docId);
+        var specId = $('#bookDoctor option:selected').data('spec');
+        if (specId) $('#bookSpecialty').val(specId);
+      }
+
+      var $slots = $('#timeSlotsContainer');
+      $slots.empty();
+      AppData.timeSlots.forEach(function(t, index) {
+        var disabled = '';
+        $slots.append('<div class="time-slot ' + disabled + '" onclick="selectTime(this, \'' + t + '\')">' + t + '</div>');
+      });
+
+      if (AppData.currentUser) {
+        $('#patientName').val(AppData.currentUser.fullName || AppData.currentUser.name || '');
+        $('#patientPhone').val(AppData.currentUser.phone || '');
+        $('#patientEmail').val(AppData.currentUser.email || '');
+      }
+    }
+
+    function filterDoctorsBySpecialty() {
+      var specId = $('#bookSpecialty').val();
+      $('#bookDoctor option').each(function() {
+        if ($(this).val() === "") return;
+        if (!specId || $(this).data('spec') == specId) {
+          $(this).show();
+        } else {
+          $(this).hide();
+        }
+      });
+      $('#bookDoctor').val('');
+    }
+
+    function selectTime(element, time) {
+      if ($(element).hasClass('disabled')) return;
+      $('.time-slot').removeClass('selected');
+      $(element).addClass('selected');
+      $('#selectedTime').val(time);
+      $('#timeError').hide();
+    }
+
+    function validateStep1() {
+      var doc = $('#bookDoctor').val();
+      var date = $('#datepicker').val();
+      var time = $('#selectedTime').val();
+
+      if (!doc || !date) {
+        $('<input type="submit">').hide().appendTo('#bookingForm').click().remove();
+        return;
+      }
+      if (!time) {
+        $('#timeError').show();
+        return;
+      }
+      nextStep(2);
+    }
+
+    function nextStep(step) {
+      $('.booking-step').removeClass('active');
+      $('#step-indicator-' + step).addClass('active').prevAll().addClass('completed');
+      $('#step-1, #step-2, #step-3').hide();
+      $('#step-' + step).fadeIn();
+    }
+
+    function prevStep(step) {
+      $('.booking-step').removeClass('active');
+      $('#step-indicator-' + step).addClass('active');
+      $('#step-indicator-' + (step+1)).removeClass('active completed');
+      $('#step-1, #step-2').hide();
+      $('#step-' + step).fadeIn();
+    }
+
+    function submitBooking() {
+      var form = document.getElementById('bookingForm');
+      if (!form.checkValidity()) {
+        $('<input type="submit">').hide().appendTo('#bookingForm').click().remove();
+        return;
+      }
+
+      $('#confirmDoctor').text($('#bookDoctor option:selected').text().split('(')[0]);
+      $('#confirmDate').text($('#datepicker').val());
+      $('#confirmTime').text($('#selectedTime').val());
+      $('#confirmPatient').text($('#patientName').val());
+
+      var btn = document.getElementById('btnSubmitBooking');
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xử lý...';
+      btn.disabled = true;
+
+      var payload = {
+        patientName: $('#patientName').val(),
+        patientPhone: $('#patientPhone').val(),
+        patientEmail: $('#patientEmail').val(),
+        doctorId: parseInt($('#bookDoctor').val()),
+        date: $('#datepicker').val(),
+        time: $('#selectedTime').val(),
+        symptoms: $('#patientSymptoms').val(),
+        status: "pending"
+      };
+
+      AppUtils.submitBooking(payload).then(function(result) {
+        $('#step-3').find('strong').first().html('#' + String(result.id).padStart(4, '0'));
+        nextStep(3);
+      }).catch(function(err) {
+        console.error(err);
+        AppUtils.showToast('Lỗi đặt lịch khám. Hãy thử lại!', 'error');
+        btn.innerHTML = 'Xác nhận đặt lịch';
+        btn.disabled = false;
+      });
+    }
+  </script>
+</body>
+</html>
+

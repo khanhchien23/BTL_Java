@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Lịch Khám - MediCare</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  
+  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick/slick-theme.css">
+  <link rel="stylesheet" href="plugins/fancybox/jquery.fancybox.min.css">
+  <link rel="stylesheet" href="plugins/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="plugins/animation/animate.min.css">
+  <link rel="stylesheet" href="plugins/jquery-ui/jquery-ui.css">
+  <link rel="stylesheet" href="plugins/timePicker/timePicker.css">
+  
+  <!-- CSS Gốc của Template -->
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="icon" href="images/favicon.png" type="image/x-icon">
+
+  <style>
+    .status-badge { padding: 5px 10px; border-radius: 4px; font-size: 13px; font-weight: bold; color: #fff;}
+    .bg-pending { background: #f39c12; }
+    .bg-confirmed { background: #48bdc5; }
+    .bg-completed { background: #2ecc71; }
+    .bg-cancelled { background: #e74c3c; }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header Top -->
+    <div class="header-top">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div class="top-left text-center text-md-left">
+              <h6>Giờ làm việc: Thứ 2 đến Chủ nhật - 8AM đến 8PM</h6>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="top-right text-center text-md-right">
+              <ul class="social-links">
+                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Upper -->
+    <section class="header-uper">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-xl-4 col-lg-3">
+            <div class="logo">
+              <a href="index.html"><img loading="lazy" class="img-fluid" src="images/logo.png" alt="logo"></a>
+            </div>
+          </div>
+          <div class="col-xl-8 col-lg-9">
+            <div class="right-side">
+              <ul class="contact-info pl-0 mb-4 mb-md-0">
+                <li class="item text-left">
+                  <div class="icon-box"><i class="far fa-envelope"></i></div>
+                  <strong>Email</strong><br><a href="mailto:info@medic.com"><span>info@medic.com</span></a>
+                </li>
+                <li class="item text-left">
+                  <div class="icon-box"><i class="fas fa-phone"></i></div>
+                  <strong>Hotline</strong><br><span>+ (88017) - 123 - 4567</span>
+                </li>
+              </ul>
+              <div class="link-btn text-center text-lg-right">
+                <a href="booking.html" class="btn-style-one">Đặt Lịch Ngay</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarLinks" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarLinks">
+          <ul class="navbar-nav">
+            <!-- Dynamic navbar rendered by app.js -->
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Title -->
+    <section class="page-title text-center" style="background-image:url(images/background/3.jpg);">
+        <div class="container">
+            <div class="title-text">
+                <h1>Lịch Khám Của <span id="userNameHeader">Bệnh nhân</span></h1>
+                <ul class="title-menu clearfix">
+                    <li><a href="index.html">Trang chủ &nbsp;/</a></li>
+                    <li>Lịch khám</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="contact-area style-two pl-0 pr-0 mb-5">
+              <div class="section-title">
+                <h3>Danh sách <span>Lịch hẹn</span></h3>
+              </div>
+              
+              <ul class="nav nav-tabs mb-4">
+                <li class="nav-item">
+                  <a class="nav-link active font-weight-bold" id="all-tab" data-toggle="tab" href="#all">Tất cả</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link font-weight-bold" id="upcoming-tab" data-toggle="tab" href="#upcoming">Sắp tới</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link font-weight-bold" id="past-tab" data-toggle="tab" href="#past">Đã qua</a>
+                </li>
+              </ul>
+
+              <div class="table-responsive">
+                <table class="table table-bordered table-striped" style="font-size: 14px;">
+                  <thead class="bg-light">
+                    <tr>
+                      <th>ID</th>
+                      <th>Bác sĩ</th>
+                      <th>Chuyên khoa</th>
+                      <th>Thời gian</th>
+                      <th>Triệu chứng</th>
+                      <th>Trạng thái</th>
+                      <th class="text-right">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="patient-appointments">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-main">
+      <div class="footer-bottom">
+        <div class="container clearfix">
+          <div class="copyright-text">
+            <p>&copy; 2026. Designed with Medic Theme.</p>
+          </div>
+          <ul class="footer-bottom-link">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- scroll-to-top -->
+    <div id="back-to-top" class="back-to-top">
+      <i class="fa fa-angle-up"></i>
+    </div>
+  </div>
+
+  <!-- jquery -->
+  <script src="plugins/jquery.min.js"></script>
+  <!-- bootstrap -->
+  <script src="plugins/bootstrap/bootstrap.min.js"></script>
+  <!-- script js -->
+  <script src="js/script.js?v=8"></script>
+  <!-- custom demo app js -->
+  <script src="js/app.js?v=8"></script>
+
+  <script>
+    $(document).ready(function() {
+      // Overwrite AppUtils.renderAppointments to use basic table styles compatible with template
+      AppUtils.renderAppointments = function(containerId, data, role) {
+        var container = document.getElementById(containerId);
+        if(!container) return;
+        var html = '';
+        var statusMap = {
+          'pending': {text: 'Chờ xác nhận', class: 'bg-pending'},
+          'confirmed': {text: 'Đã xác nhận', class: 'bg-confirmed'},
+          'completed': {text: 'Đã khám', class: 'bg-completed'},
+          'cancelled': {text: 'Đã hủy', class: 'bg-cancelled'}
+        };
+
+        if (!data || data.length === 0) {
+          container.innerHTML = '<tr><td colspan="7" class="text-center py-4">Không có lịch khám nào (Trống).</td></tr>';
+          return;
+        }
+
+        data.forEach(function(appointment) {
+          var st = (appointment.status || 'pending').toLowerCase();
+          var s = statusMap[st] || {text: appointment.status, class: 'bg-secondary'};
+          var actions = '';
+          if (role === 'patient' && (st === 'pending' || st === 'confirmed')) {
+            actions = '<button class="btn btn-sm btn-danger px-2 py-1" onclick="cancelPatientApp(' + appointment.id + ')"><i class="fas fa-times"></i> Hủy</button>';
+          } else if (role === 'doctor' && st === 'pending') {
+            actions = '<button class="btn btn-sm text-white px-2 py-1" style="background:#48bdc5;" onclick="confirmPatientApp(' + appointment.id + ')"><i class="fas fa-check"></i> Xác nhận</button>';
+          }
+
+          var doc = AppData.doctors.find(d => d.id === appointment.doctorId);
+          var docName = doc ? doc.name : (appointment.doctorName || "Bác sĩ");
+          var specName = doc ? doc.specialty : (appointment.specialty || "Chuyên khoa");
+
+          html += '<tr>' +
+            '<td>#' + String(appointment.id).padStart(4, '0') + '</td>' +
+            '<td><strong>' + docName + '</strong></td>' +
+            '<td>' + specName + '</td>' +
+            '<td><i class="far fa-calendar-alt text-muted mr-1"></i> ' + AppUtils.formatDate(appointment.date) + '<br><i class="far fa-clock text-muted mr-1"></i> ' + appointment.time + '</td>' +
+            '<td style="max-width:200px;" class="text-truncate">' + appointment.symptoms + '</td>' +
+            '<td><span class="status-badge ' + s.class + '">' + s.text + '</span></td>' +
+            '<td class="text-right">' + actions + '</td>' +
+          '</tr>';
+        });
+
+        container.innerHTML = html;
+      };
+
+      window.cancelPatientApp = function(id) {
+        AppUtils.cancelAppointment(id, reloadAppointments);
+      };
+
+      window.confirmPatientApp = function(id) {
+        AppUtils.confirmAppointment(id, reloadAppointments);
+      };
+
+      var patientAppointments = [];
+
+      function reloadAppointments() {
+        var currentUser = window.AppData.currentUser;
+        if (!currentUser || currentUser.role !== 'PATIENT') {
+          alert("Bạn cần đăng nhập bằng tài khoản Bệnh nhân để xem lịch khám!");
+          window.location.href = "login.html";
+          return;
+        }
+
+        AppUtils.loadPatientAppointments(currentUser.id).then(function(data) {
+          if (!Array.isArray(data)) {
+             document.getElementById('patient-appointments').innerHTML = '<tr><td colspan="7" class="text-center text-danger">Lỗi định dạng dữ liệu từ Server: ' + JSON.stringify(data) + '</td></tr>';
+             return;
+          }
+          patientAppointments = data;
+          var activeTab = $('.nav-tabs .active').attr('id');
+          if (activeTab === 'upcoming-tab') {
+            var filtered = patientAppointments.filter(function(a) { 
+              var ast = (a.status || '').toLowerCase();
+              return ast === 'pending' || ast === 'confirmed'; 
+            });
+            AppUtils.renderAppointments('patient-appointments', filtered, 'patient');
+          } else if (activeTab === 'past-tab') {
+            var filtered = patientAppointments.filter(function(a) { 
+              var ast = (a.status || '').toLowerCase();
+              return ast === 'completed' || ast === 'cancelled'; 
+            });
+            AppUtils.renderAppointments('patient-appointments', filtered, 'patient');
+          } else {
+            AppUtils.renderAppointments('patient-appointments', patientAppointments, 'patient');
+          }
+        }).catch(function(err) {
+             document.getElementById('patient-appointments').innerHTML = '<tr><td colspan="7" class="text-center text-danger">Lỗi khi gọi API tải lịch khám: ' + err.message + '</td></tr>';
+        });
+      }
+
+      AppUtils.onReady(function() {
+        var currentUser = window.AppData.currentUser;
+        if (currentUser && document.getElementById('userNameHeader')) {
+          document.getElementById('userNameHeader').textContent = currentUser.fullName || currentUser.name || "Bệnh nhân";
+        }
+        reloadAppointments();
+      });
+
+
+      $('#all-tab').click(function() {
+        AppUtils.renderAppointments('patient-appointments', patientAppointments, 'patient');
+      });
+      $('#upcoming-tab').click(function() {
+        var filtered = patientAppointments.filter(function(a) { 
+          var ast = (a.status || '').toLowerCase();
+          return ast === 'pending' || ast === 'confirmed'; 
+        });
+        AppUtils.renderAppointments('patient-appointments', filtered, 'patient');
+      });
+      $('#past-tab').click(function() {
+        var filtered = patientAppointments.filter(function(a) { 
+          var ast = (a.status || '').toLowerCase();
+          return ast === 'completed' || ast === 'cancelled'; 
+        });
+        AppUtils.renderAppointments('patient-appointments', filtered, 'patient');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Bác Sĩ - MediCare</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  
+  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick/slick-theme.css">
+  <link rel="stylesheet" href="plugins/fancybox/jquery.fancybox.min.css">
+  <link rel="stylesheet" href="plugins/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="plugins/animation/animate.min.css">
+  <link rel="stylesheet" href="plugins/jquery-ui/jquery-ui.css">
+  <link rel="stylesheet" href="plugins/timePicker/timePicker.css">
+  
+  <!-- CSS Gốc của Template -->
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="icon" href="images/favicon.png" type="image/x-icon">
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header Top -->
+    <div class="header-top">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div class="top-left text-center text-md-left">
+              <h6>Giờ làm việc: Thứ 2 đến Chủ nhật - 8AM đến 8PM</h6>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="top-right text-center text-md-right">
+              <ul class="social-links">
+                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Upper -->
+    <section class="header-uper">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-xl-4 col-lg-3">
+            <div class="logo">
+              <a href="index.html"><img loading="lazy" class="img-fluid" src="images/logo.png" alt="logo"></a>
+            </div>
+          </div>
+          <div class="col-xl-8 col-lg-9">
+            <div class="right-side">
+              <ul class="contact-info pl-0 mb-4 mb-md-0">
+                <li class="item text-left">
+                  <div class="icon-box"><i class="far fa-envelope"></i></div>
+                  <strong>Email</strong><br><a href="mailto:info@medic.com"><span>info@medic.com</span></a>
+                </li>
+                <li class="item text-left">
+                  <div class="icon-box"><i class="fas fa-phone"></i></div>
+                  <strong>Hotline</strong><br><span>+ (88017) - 123 - 4567</span>
+                </li>
+              </ul>
+              <div class="link-btn text-center text-lg-right">
+                <a href="booking.html" class="btn-style-one">Đặt Lịch Ngay</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarLinks" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarLinks">
+          <ul class="navbar-nav">
+            <!-- Dynamic navbar rendered by app.js -->
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Title -->
+    <section class="page-title text-center" style="background-image:url(images/background/3.jpg);">
+        <div class="container">
+            <div class="title-text">
+                <h1>Đội Ngũ Bác Sĩ</h1>
+                <ul class="title-menu clearfix">
+                    <li><a href="index.html">Trang chủ &nbsp;/</a></li>
+                    <li>Bác sĩ</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="team-section section">
+      <div class="container">
+        
+        <!-- Filter Form -->
+        <div class="contact-area style-two pl-0 pr-0 pb-4 mb-5" style="border-bottom: 2px solid #f1f2f6;">
+          <div class="row align-items-end">
+            <div class="col-md-5 mb-3 mb-md-0">
+              <div class="form-group mb-0">
+                <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm tên bác sĩ...">
+              </div>
+            </div>
+            <div class="col-md-5 mb-3 mb-md-0">
+              <div class="form-group mb-0">
+                <select id="specialtyFilter" class="form-control">
+                  <option value="">Tất cả chuyên khoa</option>
+                  <!-- Rendered by JS -->
+                </select>
+              </div>
+            </div>
+            <div class="col-md-2 text-md-right text-center">
+              <button id="btnSearch" class="btn-style-one w-100 p-2" style="height: 50px;">Lọc</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" id="doctors-list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="text-center" style="display:none; margin: 40px 0;">
+          <h4 class="text-muted">Không tìm thấy bác sĩ</h4>
+          <p>Vui lòng thử lại với từ khóa hoặc chuyên khoa khác.</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-main">
+      <div class="footer-bottom">
+        <div class="container clearfix">
+          <div class="copyright-text">
+            <p>&copy; 2026. Designed with Medic Theme.</p>
+          </div>
+          <ul class="footer-bottom-link">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- scroll-to-top -->
+    <div id="back-to-top" class="back-to-top">
+      <i class="fa fa-angle-up"></i>
+    </div>
+  </div>
+
+  <!-- jquery -->
+  <script src="plugins/jquery.min.js"></script>
+  <!-- bootstrap -->
+  <script src="plugins/bootstrap/bootstrap.min.js"></script>
+  <!-- Slick Slider -->
+  <script src="plugins/slick/slick.min.js"></script>
+  <script src="plugins/slick/slick-animation.min.js"></script>
+  <!-- FancyBox -->
+  <script src="plugins/fancybox/jquery.fancybox.min.js"></script>
+  
+  <!-- script js -->
+  <script src="js/script.js"></script>
+  <!-- custom demo app js -->
+  <script src="js/app.js?v=2"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Overwrite AppUtils.renderDoctors to match Template style
+      AppUtils.renderDoctors = function(containerId, data) {
+        var container = document.getElementById(containerId);
+        if (!container) return;
+        var html = '';
+        data.forEach(function(doctor) {
+          html += '<div class="col-lg-4 col-md-6 mb-4">' +
+            '<div class="team-member">' +
+              '<img loading="lazy" src="' + doctor.image + '" alt="doctor" class="img-fluid" style="width:100%; height:250px; object-fit:cover;">' +
+              '<div class="contents text-center">' +
+                '<h4>' + doctor.name + '</h4>' +
+                '<p style="color:#48bdc5; font-weight:bold; margin-bottom:10px;">' + doctor.specialty + '</p>' +
+                '<p>' + doctor.experience + '</p>' +
+                '<a href="booking.html?doctor=' + doctor.id + '" class="btn btn-main">Đặt Lịch Ngay</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        });
+        container.innerHTML = html;
+      };
+
+      // Wrap in onReady to ensure database data is loaded
+      AppUtils.onReady(function() {
+        // Populate specialty filter
+        var specFilter = document.getElementById('specialtyFilter');
+        if (specFilter) {
+          specFilter.innerHTML = '<option value="">Tất cả chuyên khoa</option>';
+          AppData.specialties.forEach(function(s) {
+            var option = document.createElement('option');
+            option.value = s.id;
+            option.textContent = s.name;
+            specFilter.appendChild(option);
+          });
+        }
+
+        // Initial render
+        AppUtils.renderDoctors('doctors-list', AppData.doctors);
+      });
+
+      // Search action
+      document.getElementById('btnSearch').addEventListener('click', function() {
+        var keyword = document.getElementById('searchInput').value;
+        var specialtyId = document.getElementById('specialtyFilter').value;
+        AppUtils.searchDoctors(keyword, specialtyId).then(function(results) {
+          if (results.length > 0) {
+            document.getElementById('empty-state').style.display = 'none';
+            AppUtils.renderDoctors('doctors-list', results);
+          } else {
+            document.getElementById('doctors-list').innerHTML = '';
+            document.getElementById('empty-state').style.display = 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+

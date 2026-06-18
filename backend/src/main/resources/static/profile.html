@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Hồ sơ của tôi - MediCare</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  
+  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick/slick-theme.css">
+  <link rel="stylesheet" href="plugins/fancybox/jquery.fancybox.min.css">
+  <link rel="stylesheet" href="plugins/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="plugins/animation/animate.min.css">
+  <link rel="stylesheet" href="plugins/jquery-ui/jquery-ui.css">
+  <link rel="stylesheet" href="plugins/timePicker/timePicker.css">
+  
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="icon" href="images/favicon.png" type="image/x-icon">
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <!-- Header Top -->
+    <div class="header-top">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div class="top-left text-center text-md-left">
+              <h6>Giờ làm việc: Thứ 2 đến Chủ nhật - 8AM đến 8PM</h6>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="top-right text-center text-md-right">
+              <ul class="social-links">
+                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Upper -->
+    <section class="header-uper">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-xl-4 col-lg-3">
+            <div class="logo">
+              <a href="index.html"><img loading="lazy" class="img-fluid" src="images/logo.png" alt="logo"></a>
+            </div>
+          </div>
+          <div class="col-xl-8 col-lg-9">
+            <div class="right-side">
+              <ul class="contact-info pl-0 mb-4 mb-md-0">
+                <li class="item text-left">
+                  <div class="icon-box"><i class="far fa-envelope"></i></div>
+                  <strong>Email</strong><br><a href="mailto:info@medic.com"><span>info@medic.com</span></a>
+                </li>
+                <li class="item text-left">
+                  <div class="icon-box"><i class="fas fa-phone"></i></div>
+                  <strong>Hotline</strong><br><span>+ (88017) - 123 - 4567</span>
+                </li>
+              </ul>
+              <div class="link-btn text-center text-lg-right">
+                <a href="booking.html" class="btn-style-one">Đặt Lịch Ngay</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarLinks" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarLinks">
+          <ul class="navbar-nav">
+            <!-- Dynamic navbar rendered by app.js -->
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Title -->
+    <section class="page-title text-center" style="background-image:url(images/background/3.jpg);">
+        <div class="container">
+            <div class="title-text">
+                <h1>Hồ sơ của <span id="userNameHeader">Bệnh nhân</span></h1>
+                <ul class="title-menu clearfix">
+                    <li><a href="index.html">Trang chủ &nbsp;/</a></li>
+                    <li>Hồ sơ</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-8">
+            <div class="contact-area style-two pl-0 pr-0 mb-5">
+              <div class="section-title">
+                <h3>Sửa <span>Thông Tin Cá Nhân</span></h3>
+              </div>
+              
+              <form id="editProfileForm" class="default-form contact-form">
+                <div class="form-group">
+                  <label>Họ và Tên</label>
+                  <input type="text" class="form-control" id="editFullName" required>
+                </div>
+                <div class="form-group mt-3">
+                  <label>Email</label>
+                  <input type="email" class="form-control" id="editEmail" required>
+                </div>
+                <div class="form-group mt-3">
+                  <label>Số Điện Thoại</label>
+                  <input type="text" class="form-control" id="editPhone" required>
+                </div>
+                <div class="form-group mt-3">
+                  <label>Mật Khẩu Mới (Bỏ trống nếu không đổi)</label>
+                  <input type="password" class="form-control" id="editPassword">
+                </div>
+                <div class="form-group mt-4 text-center">
+                  <button type="button" class="btn btn-style-one w-100" onclick="saveProfile()">Lưu Thay Đổi</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-main">
+      <div class="footer-bottom">
+        <div class="container text-center">
+          <p>Copyright © 2026 MediCare.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="plugins/jquery.min.js"></script>
+  <script src="plugins/bootstrap/bootstrap.min.js"></script>
+  <script src="js/app.js?v=3"></script>
+  
+  <script>
+    $(document).ready(function() {
+      AppUtils.onReady(function() {
+        var currentUser = window.AppData.currentUser;
+        if (!currentUser) return;
+        
+        document.getElementById('userNameHeader').innerText = currentUser.fullName || 'Bệnh nhân';
+        
+        // Fill profile form
+        document.getElementById('editFullName').value = currentUser.fullName || '';
+        document.getElementById('editEmail').value = currentUser.email || '';
+        document.getElementById('editPhone').value = currentUser.phone || '';
+      });
+      
+      window.saveProfile = function() {
+        var currentUser = window.AppData.currentUser;
+        if (!currentUser) return;
+
+        var fullName = document.getElementById('editFullName').value;
+        var email = document.getElementById('editEmail').value;
+        var phone = document.getElementById('editPhone').value;
+        var password = document.getElementById('editPassword').value;
+
+        if (!fullName || !email || !phone) {
+          AppUtils.showToast("Vui lòng nhập đầy đủ họ tên, email và số điện thoại", "error");
+          return;
+        }
+
+        AppUtils.updateProfile(currentUser.id, fullName, email, phone, password)
+          .then(function(user) {
+            AppUtils.showToast("Cập nhật thông tin thành công!", "success");
+            document.getElementById('userNameHeader').innerText = user.fullName;
+            AppUtils.renderNavbar();
+          })
+          .catch(function(err) {
+            AppUtils.showToast(err.message || "Lỗi cập nhật", "error");
+          });
+      };
+    });
+  </script>
+</body>
+</html>
